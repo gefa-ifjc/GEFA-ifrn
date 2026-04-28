@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEFA — Painel Administrativo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="admin-page">
+
+  <!-- ADMIN TOPBAR -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="width:38px;height:38px;font-size:17px;">GE</div>
+        <div class="logo-text">
+          <h1>GEFA — Admin</h1>
+          <span>Painel Administrativo</span>
+        </div>
+      </div>
+      <div class="admin-user-info">
+        <span>Administrador</span>
+        <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+        <a href="../index.html" class="btn-logout" style="text-decoration:none;">Ver Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Geral</div>
+        <div class="sidebar-item active" onclick="adminNavTo('dashboard', this)">
+          <span class="s-icon">📊</span> Dashboard
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Conteúdo</div>
+        <div class="sidebar-item" onclick="adminNavTo('relatorios', this)">
+          <span class="s-icon">📄</span> Relatórios
+        </div>
+        <div class="sidebar-item" onclick="adminNavTo('financeiro', this)">
+          <span class="s-icon">💰</span> Financeiro
+        </div>
+        <div class="sidebar-item" onclick="adminNavTo('eventos', this)">
+          <span class="s-icon">📅</span> Eventos
+        </div>
+        <div class="sidebar-item" onclick="adminNavTo('propostas', this)">
+          <span class="s-icon">🚧</span> Propostas
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="admin-panel-header">
+          <h2>Dashboard</h2>
+        </div>
+        <div class="admin-stats" id="dashStats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="ds-relatorios">0</div>
+            <div class="admin-stat-label">Relatórios</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="ds-financeiro">0</div>
+            <div class="admin-stat-label">Transações</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="ds-eventos">0</div>
+            <div class="admin-stat-label">Eventos</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="ds-propostas">0</div>
+            <div class="admin-stat-label">Propostas</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;" id="dashQuickGrid">
+          <div class="admin-table-wrap" style="padding:24px;">
+            <h3 style="font-size:15px;font-weight:700;color:#5a189a;margin-bottom:16px;">Últimas Transações</h3>
+            <div id="dashTransacoes"></div>
+          </div>
+          <div class="admin-table-wrap" style="padding:24px;">
+            <h3 style="font-size:15px;font-weight:700;color:#5a189a;margin-bottom:16px;">Próximos Eventos</h3>
+            <div id="dashEventos"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELATÓRIOS -->
+      <div class="admin-panel" id="panel-relatorios">
+        <div class="admin-panel-header">
+          <h2>Gerenciar Relatórios</h2>
+          <button class="btn-new" onclick="abrirModal('relatorio')">+ Novo Relatório</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th style="width:130px;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbRelatorios"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FINANCEIRO -->
+      <div class="admin-panel" id="panel-financeiro">
+        <div class="admin-panel-header">
+          <h2>Gerenciar Financeiro</h2>
+          <button class="btn-new" onclick="abrirModal('financeiro')">+ Nova Transação</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Data</th>
+                <th style="width:130px;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbFinanceiro"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EVENTOS -->
+      <div class="admin-panel" id="panel-eventos">
+        <div class="admin-panel-header">
+          <h2>Gerenciar Eventos</h2>
+          <button class="btn-new" onclick="abrirModal('evento')">+ Novo Evento</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th style="width:130px;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbEventos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROPOSTAS -->
+      <div class="admin-panel" id="panel-propostas">
+        <div class="admin-panel-header">
+          <h2>Gerenciar Propostas</h2>
+          <button class="btn-new" onclick="abrirModal('proposta')">+ Nova Proposta</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Status</th>
+                <th style="width:130px;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbPropostas"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Modal Relatório -->
+  <div class="modal-overlay" id="modal-relatorio">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-relatorio-title">Novo Relatório</h3>
+        <button class="modal-close" onclick="fecharModal('relatorio')">✕</button>
+      </div>
+      <form class="modal-form" id="form-relatorio" onsubmit="salvarRelatorio(event)">
+        <input type="hidden" id="rel-id" />
+        <div class="form-group">
+          <label>Título *</label>
+          <input type="text" id="rel-titulo" required placeholder="Título do relatório" />
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <textarea id="rel-descricao" placeholder="Descreva o relatório..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="rel-data" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="fecharModal('relatorio')">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Financeiro -->
+  <div class="modal-overlay" id="modal-financeiro">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-financeiro-title">Nova Transação</h3>
+        <button class="modal-close" onclick="fecharModal('financeiro')">✕</button>
+      </div>
+      <form class="modal-form" id="form-financeiro" onsubmit="salvarFinanceiro(event)">
+        <input type="hidden" id="fin-id" />
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select id="fin-tipo" required>
+            <option value="" disabled selected>Selecione o tipo</option>
+            <option value="receita">Receita</option>
+            <option value="despesa">Despesa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descrição *</label>
+          <input type="text" id="fin-descricao" required placeholder="Descrição da transação" />
+        </div>
+        <div class="form-group">
+          <label>Valor (R$) *</label>
+          <input type="number" id="fin-valor" required min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="fin-data" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="fecharModal('financeiro')">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Evento -->
+  <div class="modal-overlay" id="modal-evento">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-evento-title">Novo Evento</h3>
+        <button class="modal-close" onclick="fecharModal('evento')">✕</button>
+      </div>
+      <form class="modal-form" id="form-evento" onsubmit="salvarEvento(event)">
+        <input type="hidden" id="ev-id" />
+        <div class="form-group">
+          <label>Título *</label>
+          <input type="text" id="ev-titulo" required placeholder="Nome do evento" />
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <textarea id="ev-descricao" placeholder="Detalhes do evento..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" id="ev-data" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="fecharModal('evento')">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Proposta -->
+  <div class="modal-overlay" id="modal-proposta">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-proposta-title">Nova Proposta</h3>
+        <button class="modal-close" onclick="fecharModal('proposta')">✕</button>
+      </div>
+      <form class="modal-form" id="form-proposta" onsubmit="salvarProposta(event)">
+        <input type="hidden" id="prop-id" />
+        <div class="form-group">
+          <label>Título *</label>
+          <input type="text" id="prop-titulo" required placeholder="Título da proposta" />
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <textarea id="prop-descricao" placeholder="Descreva a proposta..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Status *</label>
+          <select id="prop-status" required>
+            <option value="" disabled selected>Selecione o status</option>
+            <option value="Planejado">Planejado</option>
+            <option value="Em andamento">Em andamento</option>
+            <option value="Concluído">Concluído</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="fecharModal('proposta')">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== AUTH GUARD =====
+    if (localStorage.getItem('adminLogado') !== 'true') {
+      window.location.href = 'login.html';
+    }
+
+    function fazerLogout() {
+      localStorage.removeItem('adminLogado');
+      window.location.href = 'login.html';
+    }
+
+    // ===== DATA HELPERS =====
+    function getData(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
+    }
+    function setData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+    function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+    function escHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function formatDate(d) {
+      if (!d) return '';
+      const [y,m,day] = d.split('-');
+      return `${day}/${m}/${y}`;
+    }
+    function formatBRL(v) {
+      return 'R$ ' + Number(v).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    }
+
+    // ===== NAVIGATION =====
+    let currentPanel = 'dashboard';
+
+    function adminNavTo(panel, el) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('panel-' + panel);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+      currentPanel = panel;
+      renderPanel(panel);
+    }
+
+    function renderPanel(panel) {
+      switch(panel) {
+        case 'dashboard': renderDashboard(); break;
+        case 'relatorios': renderTableRelatorios(); break;
+        case 'financeiro': renderTableFinanceiro(); break;
+        case 'eventos': renderTableEventos(); break;
+        case 'propostas': renderTablePropostas(); break;
+      }
+    }
+
+    // ===== DASHBOARD =====
+    function renderDashboard() {
+      const r = getData('relatorios');
+      const f = getData('financeiro');
+      const e = getData('eventos');
+      const p = getData('propostas');
+      document.getElementById('ds-relatorios').textContent = r.length;
+      document.getElementById('ds-financeiro').textContent = f.length;
+      document.getElementById('ds-eventos').textContent = e.length;
+      document.getElementById('ds-propostas').textContent = p.length;
+
+      const dt = document.getElementById('dashTransacoes');
+      const latestFin = f.slice(-5).reverse();
+      if (!latestFin.length) {
+        dt.innerHTML = '<p style="color:#aaa;font-size:13px;">Sem transações</p>';
+      } else {
+        dt.innerHTML = latestFin.map(i => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebfa;">
+            <span style="font-size:13px;color:#4a4a6a;">${escHtml(i.descricao)}</span>
+            <span style="font-size:13px;font-weight:700;color:${i.tipo==='receita'?'#10b981':'#ef4444'};">${i.tipo==='receita'?'+':'-'} ${formatBRL(i.valor)}</span>
+          </div>
+        `).join('');
+      }
+
+      const de = document.getElementById('dashEventos');
+      const upcoming = e.slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')).slice(0,5);
+      if (!upcoming.length) {
+        de.innerHTML = '<p style="color:#aaa;font-size:13px;">Sem eventos</p>';
+      } else {
+        de.innerHTML = upcoming.map(ev => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebfa;">
+            <span style="font-size:13px;color:#4a4a6a;">${escHtml(ev.titulo)}</span>
+            <span style="font-size:12px;color:#9d4edd;font-weight:600;">${formatDate(ev.data)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ===== RELATÓRIOS TABLE =====
+    function renderTableRelatorios() {
+      const data = getData('relatorios');
+      const tb = document.getElementById('tbRelatorios');
+      if (!data.length) {
+        tb.innerHTML = '<tr><td colspan="4" class="table-empty">Nenhum relatório cadastrado.</td></tr>';
+        return;
+      }
+      tb.innerHTML = data.slice().reverse().map(r => `
+        <tr>
+          <td><strong>${escHtml(r.titulo)}</strong></td>
+          <td>${escHtml(r.descricao || '—')}</td>
+          <td>${formatDate(r.data) || '—'}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn-edit" onclick="editarRelatorio('${r.id}')">Editar</button>
+              <button class="btn-delete" onclick="excluirItem('relatorios','${r.id}', renderTableRelatorios)">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ===== FINANCEIRO TABLE =====
+    function renderTableFinanceiro() {
+      const data = getData('financeiro');
+      const tb = document.getElementById('tbFinanceiro');
+      if (!data.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="table-empty">Nenhuma transação registrada.</td></tr>';
+        return;
+      }
+      tb.innerHTML = data.slice().reverse().map(i => `
+        <tr>
+          <td><span style="font-weight:700;color:${i.tipo==='receita'?'#10b981':'#ef4444'}">${i.tipo==='receita'?'Receita':'Despesa'}</span></td>
+          <td>${escHtml(i.descricao)}</td>
+          <td><strong>${formatBRL(i.valor)}</strong></td>
+          <td>${formatDate(i.data) || '—'}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn-edit" onclick="editarFinanceiro('${i.id}')">Editar</button>
+              <button class="btn-delete" onclick="excluirItem('financeiro','${i.id}', renderTableFinanceiro)">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ===== EVENTOS TABLE =====
+    function renderTableEventos() {
+      const data = getData('eventos');
+      const tb = document.getElementById('tbEventos');
+      if (!data.length) {
+        tb.innerHTML = '<tr><td colspan="4" class="table-empty">Nenhum evento cadastrado.</td></tr>';
+        return;
+      }
+      tb.innerHTML = data.slice().reverse().map(ev => `
+        <tr>
+          <td><strong>${escHtml(ev.titulo)}</strong></td>
+          <td>${escHtml(ev.descricao || '—')}</td>
+          <td>${formatDate(ev.data) || '—'}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn-edit" onclick="editarEvento('${ev.id}')">Editar</button>
+              <button class="btn-delete" onclick="excluirItem('eventos','${ev.id}', renderTableEventos)">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ===== PROPOSTAS TABLE =====
+    function renderTablePropostas() {
+      const data = getData('propostas');
+      const tb = document.getElementById('tbPropostas');
+      if (!data.length) {
+        tb.innerHTML = '<tr><td colspan="4" class="table-empty">Nenhuma proposta cadastrada.</td></tr>';
+        return;
+      }
+      const statusColors = { 'Planejado': '#d97706', 'Em andamento': '#2563eb', 'Concluído': '#059669' };
+      const statusBg = { 'Planejado': '#fef3c7', 'Em andamento': '#dbeafe', 'Concluído': '#d1fae5' };
+      tb.innerHTML = data.slice().reverse().map(p => `
+        <tr>
+          <td><strong>${escHtml(p.titulo)}</strong></td>
+          <td>${escHtml(p.descricao || '—')}</td>
+          <td>
+            <span style="background:${statusBg[p.status]||'#f0ebfa'};color:${statusColors[p.status]||'#5a189a'};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;">
+              ${escHtml(p.status)}
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button class="btn-edit" onclick="editarProposta('${p.id}')">Editar</button>
+              <button class="btn-delete" onclick="excluirItem('propostas','${p.id}', renderTablePropostas)">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ===== MODAL HELPERS =====
+    function abrirModal(tipo) {
+      const overlay = document.getElementById('modal-' + tipo);
+      if (!overlay) return;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharModal(tipo) {
+      const overlay = document.getElementById('modal-' + tipo);
+      if (!overlay) return;
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      const form = overlay.querySelector('form');
+      if (form) form.reset();
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+          overlay.classList.remove('open');
+          document.body.style.overflow = '';
+          const form = overlay.querySelector('form');
+          if (form) form.reset();
+        }
+      });
+    });
+
+    // ===== EXCLUIR =====
+    function excluirItem(key, id, refreshFn) {
+      if (!confirm('Confirma a exclusão deste item?')) return;
+      const data = getData(key).filter(i => i.id !== id);
+      setData(key, data);
+      refreshFn();
+      if (key === 'financeiro' || key === 'relatorios' || key === 'eventos' || key === 'propostas') {
+        renderDashboard();
+      }
+    }
+
+    // ===== RELATÓRIO CRUD =====
+    function salvarRelatorio(e) {
+      e.preventDefault();
+      const id = document.getElementById('rel-id').value;
+      const titulo = document.getElementById('rel-titulo').value.trim();
+      const descricao = document.getElementById('rel-descricao').value.trim();
+      const data = document.getElementById('rel-data').value;
+      if (!titulo) return;
+
+      const relatorios = getData('relatorios');
+      if (id) {
+        const idx = relatorios.findIndex(r => r.id === id);
+        if (idx !== -1) relatorios[idx] = { ...relatorios[idx], titulo, descricao, data };
+      } else {
+        relatorios.push({ id: genId(), titulo, descricao, data });
+      }
+      setData('relatorios', relatorios);
+      fecharModal('relatorio');
+      renderTableRelatorios();
+      renderDashboard();
+    }
+
+    function editarRelatorio(id) {
+      const rel = getData('relatorios').find(r => r.id === id);
+      if (!rel) return;
+      document.getElementById('rel-id').value = rel.id;
+      document.getElementById('rel-titulo').value = rel.titulo;
+      document.getElementById('rel-descricao').value = rel.descricao || '';
+      document.getElementById('rel-data').value = rel.data || '';
+      document.getElementById('modal-relatorio-title').textContent = 'Editar Relatório';
+      abrirModal('relatorio');
+    }
+
+    // ===== FINANCEIRO CRUD =====
+    function salvarFinanceiro(e) {
+      e.preventDefault();
+      const id = document.getElementById('fin-id').value;
+      const tipo = document.getElementById('fin-tipo').value;
+      const descricao = document.getElementById('fin-descricao').value.trim();
+      const valor = parseFloat(document.getElementById('fin-valor').value);
+      const data = document.getElementById('fin-data').value;
+      if (!tipo || !descricao || isNaN(valor)) return;
+
+      const financeiro = getData('financeiro');
+      if (id) {
+        const idx = financeiro.findIndex(i => i.id === id);
+        if (idx !== -1) financeiro[idx] = { ...financeiro[idx], tipo, descricao, valor, data };
+      } else {
+        financeiro.push({ id: genId(), tipo, descricao, valor, data });
+      }
+      setData('financeiro', financeiro);
+      fecharModal('financeiro');
+      renderTableFinanceiro();
+      renderDashboard();
+    }
+
+    function editarFinanceiro(id) {
+      const item = getData('financeiro').find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('fin-id').value = item.id;
+      document.getElementById('fin-tipo').value = item.tipo;
+      document.getElementById('fin-descricao').value = item.descricao;
+      document.getElementById('fin-valor').value = item.valor;
+      document.getElementById('fin-data').value = item.data || '';
+      document.getElementById('modal-financeiro-title').textContent = 'Editar Transação';
+      abrirModal('financeiro');
+    }
+
+    // ===== EVENTO CRUD =====
+    function salvarEvento(e) {
+      e.preventDefault();
+      const id = document.getElementById('ev-id').value;
+      const titulo = document.getElementById('ev-titulo').value.trim();
+      const descricao = document.getElementById('ev-descricao').value.trim();
+      const data = document.getElementById('ev-data').value;
+      if (!titulo || !data) return;
+
+      const eventos = getData('eventos');
+      if (id) {
+        const idx = eventos.findIndex(ev => ev.id === id);
+        if (idx !== -1) eventos[idx] = { ...eventos[idx], titulo, descricao, data };
+      } else {
+        eventos.push({ id: genId(), titulo, descricao, data });
+      }
+      setData('eventos', eventos);
+      fecharModal('evento');
+      renderTableEventos();
+      renderDashboard();
+    }
+
+    function editarEvento(id) {
+      const ev = getData('eventos').find(e => e.id === id);
+      if (!ev) return;
+      document.getElementById('ev-id').value = ev.id;
+      document.getElementById('ev-titulo').value = ev.titulo;
+      document.getElementById('ev-descricao').value = ev.descricao || '';
+      document.getElementById('ev-data').value = ev.data || '';
+      document.getElementById('modal-evento-title').textContent = 'Editar Evento';
+      abrirModal('evento');
+    }
+
+    // ===== PROPOSTA CRUD =====
+    function salvarProposta(e) {
+      e.preventDefault();
+      const id = document.getElementById('prop-id').value;
+      const titulo = document.getElementById('prop-titulo').value.trim();
+      const descricao = document.getElementById('prop-descricao').value.trim();
+      const status = document.getElementById('prop-status').value;
+      if (!titulo || !status) return;
+
+      const propostas = getData('propostas');
+      if (id) {
+        const idx = propostas.findIndex(p => p.id === id);
+        if (idx !== -1) propostas[idx] = { ...propostas[idx], titulo, descricao, status };
+      } else {
+        propostas.push({ id: genId(), titulo, descricao, status });
+      }
+      setData('propostas', propostas);
+      fecharModal('proposta');
+      renderTablePropostas();
+      renderDashboard();
+    }
+
+    function editarProposta(id) {
+      const prop = getData('propostas').find(p => p.id === id);
+      if (!prop) return;
+      document.getElementById('prop-id').value = prop.id;
+      document.getElementById('prop-titulo').value = prop.titulo;
+      document.getElementById('prop-descricao').value = prop.descricao || '';
+      document.getElementById('prop-status').value = prop.status;
+      document.getElementById('modal-proposta-title').textContent = 'Editar Proposta';
+      abrirModal('proposta');
+    }
+
+    // ===== INIT =====
+    renderDashboard();
+  </script>
+</body>
+</html>

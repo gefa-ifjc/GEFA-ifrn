@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEFA - Bem-vindo</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div class="entrada-page">
+    <div class="entrada-card">
+      <div class="entrada-logo">
+        <div class="entrada-logo-icon">GE</div>
+        <h1>GEFA</h1>
+        <p>Grêmio Estudantil Francisca Alves — Portal de Transparência</p>
+      </div>
+
+      <form id="formEntrada" novalidate>
+        <div class="form-group">
+          <label for="nomeUsuario">Seu Nome Completo</label>
+          <input
+            type="text"
+            id="nomeUsuario"
+            placeholder="Digite seu nome..."
+            autocomplete="name"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="cursoUsuario">Seu Curso</label>
+          <select id="cursoUsuario" required>
+            <option value="" disabled selected>Selecione seu curso</option>
+            <option value="ADM">Administração</option>
+            <option value="Eletro">Eletrotécnica</option>
+            <option value="Informática">Informática</option>
+            <option value="Informática">Física</option>
+            <option value="Informática">Energias Renováveis</option>
+
+
+          </select>
+        </div>
+        <div class="error-msg" id="erroEntrada">Por favor, preencha todos os campos.</div>
+        <button type="submit" class="btn-entrar">Acessar o Portal</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // If already identified, go to main
+    const u = localStorage.getItem('gefaUsuario');
+    if (u) {
+      const d = JSON.parse(u);
+      if (d.nome && d.curso) window.location.href = 'index.html';
+    }
+
+    document.getElementById('formEntrada').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nomeUsuario').value.trim();
+      const curso = document.getElementById('cursoUsuario').value;
+      const erro = document.getElementById('erroEntrada');
+
+      if (!nome || !curso) {
+        erro.classList.add('show');
+        return;
+      }
+      erro.classList.remove('show');
+
+      localStorage.setItem('gefaUsuario', JSON.stringify({ nome, curso }));
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

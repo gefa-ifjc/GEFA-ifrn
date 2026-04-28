@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEFA — Portal de Transparência</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- USER WELCOME BAR -->
+  <div class="user-welcome-bar" id="welcomeBar">
+    <div class="inner">
+      <span>Bem-vindo, <strong id="welcomeName">Usuário</strong> — <strong id="welcomeCurso">Curso</strong></span>
+      <button class="btn-sair" onclick="sairUsuario()">Sair</button>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-area">
+        <div class="logo-icon">GE</div>
+        <div class="logo-text">
+          <h1>GEFA</h1>
+          <span>Grêmio Estudantil Francisca Alves— IFRN</span>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a class="nav-link active" onclick="navTo('home', this)">Início</a>
+        <a class="nav-link" onclick="navTo('relatorios', this)">Relatórios</a>
+        <a class="nav-link" onclick="navTo('financeiro', this)">Financeiro</a>
+        <a class="nav-link" onclick="navTo('calendario', this)">Calendário</a>
+        <a class="nav-link" onclick="navTo('propostas', this)">Propostas</a>
+        <a class="nav-link" onclick="navTo('sobre', this)">Sobre</a>
+        <a class="nav-link btn-admin" href="admin/login.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content" id="mainContent">
+
+    <!-- HOME -->
+    <section class="section active" id="sec-home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">Transparência Estudantil</div>
+          <h2>Portal Oficial do<br><span>Grêmio Estudantil Francisca Alves</span></h2>
+          <p>Acompanhe as atividades, finanças e projetos do seu grêmio estudantil. Transparência é o nosso compromisso.</p>
+          <div class="hero-actions">
+            <button class="btn-hero-primary" onclick="navTo('relatorios', null)">Ver Relatórios</button>
+            <button class="btn-hero-secondary" onclick="navTo('propostas', null)">Nossas Propostas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stats-inner">
+          <div class="stat-item">
+            <div class="stat-number" id="statRelatorios">0</div>
+            <div class="stat-label">Relatórios</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="statEventos">0</div>
+            <div class="stat-label">Eventos</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="statPropostas">0</div>
+            <div class="stat-label">Propostas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="statConcluidas">0</div>
+            <div class="stat-label">Concluídas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="page-header">
+          <h2>Últimas Atualizações</h2>
+          <p>Fique por dentro das novidades do GEFA</p>
+          <div class="divider"></div>
+        </div>
+        <div class="cards-grid" id="homeCards">
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>Nenhum relatório publicado ainda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="section" id="sec-relatorios">
+      <div class="container">
+        <div class="page-header">
+          <h2>Relatórios</h2>
+          <p>Documentos e relatórios oficiais do Grêmio Estudantil</p>
+          <div class="divider"></div>
+        </div>
+        <div class="cards-grid" id="relatoriosGrid">
+          <div class="empty-state">
+            <div class="empty-icon">📄</div>
+            <p>Nenhum relatório disponível.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCEIRO -->
+    <section class="section" id="sec-financeiro">
+      <div class="container">
+        <div class="page-header">
+          <h2>Financeiro</h2>
+          <p>Transparência total nas finanças do Grêmio</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="fin-summary">
+          <div class="fin-card receita">
+            <div class="fin-icon">💰</div>
+            <div class="fin-label">Total Receita</div>
+            <div class="fin-value" id="totalReceita">R$ 0,00</div>
+          </div>
+          <div class="fin-card despesa">
+            <div class="fin-icon">📤</div>
+            <div class="fin-label">Total Despesa</div>
+            <div class="fin-value" id="totalDespesa">R$ 0,00</div>
+          </div>
+          <div class="fin-card saldo">
+            <div class="fin-icon">📊</div>
+            <div class="fin-label">Saldo Atual</div>
+            <div class="fin-value" id="totalSaldo">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="fin-transactions">
+          <h3>Histórico de Transações</h3>
+          <div id="transacoesLista">
+            <div class="empty-state">
+              <div class="empty-icon">💳</div>
+              <p>Nenhuma transação registrada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+    <section class="section" id="sec-calendario">
+      <div class="container">
+        <div class="page-header">
+          <h2>Calendário de Eventos</h2>
+          <p>Fique atento às datas importantes do Grêmio</p>
+          <div class="divider"></div>
+        </div>
+        <div class="events-list" id="eventosList">
+          <div class="empty-state">
+            <div class="empty-icon">📅</div>
+            <p>Nenhum evento agendado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSTAS -->
+    <section class="section" id="sec-propostas">
+      <div class="container">
+        <div class="page-header">
+          <h2>Propostas e Projetos</h2>
+          <p>Acompanhe o andamento das nossas iniciativas</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="filtro-wrap" id="filtroPropostas">
+          <button class="filtro-btn active" data-filtro="todos" onclick="filtrarPropostas(this)">Todos</button>
+          <button class="filtro-btn" data-filtro="Planejado" onclick="filtrarPropostas(this)">Planejado</button>
+          <button class="filtro-btn" data-filtro="Em andamento" onclick="filtrarPropostas(this)">Em Andamento</button>
+          <button class="filtro-btn" data-filtro="Concluído" onclick="filtrarPropostas(this)">Concluído</button>
+        </div>
+
+        <div class="propostas-grid" id="propostasGrid">
+          <div class="empty-state">
+            <div class="empty-icon">🚧</div>
+            <p>Nenhuma proposta cadastrada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sec-sobre">
+      <div class="container">
+        <div class="page-header">
+          <h2>Sobre o GEFA</h2>
+          <p>Conheça nossa história e missão</p>
+          <div class="divider"></div>
+        </div>
+        <div class="sobre-content">
+          <div class="sobre-text">
+            <h2>Grêmio Estudantil — IFRN</h2>
+            <p>O <strong>GEFA</strong> (Grêmio Estudantil Francisca alves) é a representação oficial dos estudantes do IFRN-JC. Somos uma organização democrática que trabalha para garantir os direitos e melhorar a qualidade de vida dos estudantes.</p>
+            <p>Nosso portal de transparência foi criado para que todos os alunos possam acompanhar nossas atividades, finanças e projetos de forma clara e acessível.</p>
+            <p>Acreditamos que a transparência é fundamental para construir uma gestão confiável e participativa, onde cada estudante pode acompanhar e contribuir com nossas iniciativas.</p>
+          </div>
+          <div class="sobre-values">
+            <div class="value-item">
+              <div class="value-icon">🎯</div>
+              <div class="value-text">
+                <h4>Nossa Missão</h4>
+                <p>Representar e defender os interesses e direito dos estudantes</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">👁️</div>
+              <div class="value-text">
+                <h4>Transparência</h4>
+                <p>Prestação de contas clara e acessível a todos</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🤝</div>
+              <div class="value-text">
+                <h4>Participação</h4>
+                <p>Construindo juntos um ambiente estudantil melhor</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">💡</div>
+              <div class="value-text">
+                <h4>Inovação</h4>
+                <p>Buscando soluções criativas para os desafios diários</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">📚</div>
+              <div class="value-text">
+                <h4>Educação</h4>
+                <p>Promovendo atividades que enriquecem a formação</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>GEFA — Grêmio Estudantil</strong> &bull; Portal de Transparência &bull; IFRN &bull; <span id="anoFooter"></span></p>
+  </footer>
+
+  <style>
+    .filtro-wrap { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .filtro-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #e9e0f5;
+      color: #5a189a;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+    .filtro-btn:hover, .filtro-btn.active { background: #5a189a; color: #fff; }
+  </style>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

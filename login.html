@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEFA — Acesso Administrativo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="lock-icon">🔒</div>
+        <h1>Área Administrativa</h1>
+        <p>Acesso restrito ao Grêmio Estudantil GEFA</p>
+      </div>
+
+      <div class="error-msg" id="loginErro">E-mail ou senha incorretos.</div>
+
+      <form id="formLogin" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">E-mail</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="seu@email.com"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <input
+            type="password"
+            id="loginSenha"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-entrar">Entrar</button>
+      </form>
+
+      <a class="btn-voltar-link" href="../index.html">← Voltar ao Portal</a>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('adminLogado') === 'true') {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('formLogin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const senha = document.getElementById('loginSenha').value;
+      const erro = document.getElementById('loginErro');
+
+      if (email === 'admin@gmail.com' && senha === 'gefa.ifrn') {
+        localStorage.setItem('adminLogado', 'true');
+        window.location.href = 'index.html';
+      } else {
+        erro.classList.add('show');
+        document.getElementById('loginSenha').value = '';
+      }
+    });
+
+    document.getElementById('loginEmail').addEventListener('input', function () {
+      document.getElementById('loginErro').classList.remove('show');
+    });
+    document.getElementById('loginSenha').addEventListener('input', function () {
+      document.getElementById('loginErro').classList.remove('show');
+    });
+  </script>
+</body>
+</html>
